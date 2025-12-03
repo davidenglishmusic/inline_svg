@@ -19,10 +19,10 @@ module InlineSvg::TransformPipeline::Transformations
     # Parses a document and yields the contained SVG nodeset to the given block
     # if it exists.
     #
-    # Returns a Nokogiri::XML::Document.
+    # Returns a Nokogiri::HTML5::DocumentFragment.
     def with_svg(doc)
-      doc = Nokogiri::XML::Document.parse(
-        doc.to_html(encoding: "UTF-8"), nil, "UTF-8"
+      doc = Nokogiri::HTML5.fragment(
+        doc.to_html(encoding: "UTF-8")
       )
       svg = doc.at_css "svg"
       yield svg if svg && block_given?

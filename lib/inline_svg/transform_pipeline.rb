@@ -3,10 +3,12 @@
 module InlineSvg
   module TransformPipeline
     def self.generate_html_from(svg_file, transform_params)
-      document = Nokogiri::XML::Document.parse(svg_file)
-      Transformations.lookup(transform_params).reduce(document) do |doc, transformer|
+      document = Nokogiri::HTML5.fragment(svg_file)
+      transformed = Transformations.lookup(transform_params).reduce(document) do |doc, transformer|
         transformer.transform(doc)
-      end.to_html.strip
+      end
+
+      transformed.to_html.strip
     end
   end
 end

@@ -12,4 +12,10 @@ RSpec.describe InlineSvg::TransformPipeline::Transformations::ViewBox do
       "<svg viewBox=\"0 0 100 100\">Some document</svg>\n"
     )
   end
+
+  it "preserves viewBox camelCase" do
+    svg = '<svg>Some document</svg>'
+    result = InlineSvg::TransformPipeline.generate_html_from(svg, { view_box: '0 0 100 100' })
+    expect(result).to include('viewBox="0 0 100 100"')
+  end
 end
